@@ -1,0 +1,144 @@
+{
+  "lang": "en",
+  "brand": "Signal Lab",
+  "title": "Same score.\nWhich model?",
+  "kicker": "AI RESEARCH  /  SIMULATED DATA",
+  "summary": "Two inspection models get 90 out of 100 right. One lets five times as many defects through.",
+  "primary": "See the test",
+  "jump": {
+    "label": "Compare costs",
+    "target": "cost",
+    "icon": "Compass"
+  },
+  "heroAlt": "A network of blue and amber particles.",
+  "pages": [
+    {
+      "id": "trial",
+      "nav": "Test",
+      "title": "One batch, two models",
+      "focus": "100",
+      "caption": "20 defective parts and 80 good ones",
+      "lead": "This teaching example uses simulated predictions.",
+      "points": [
+        {
+          "label": "Miss",
+          "icon": "Scan",
+          "text": "A defective part moves down the line."
+        },
+        {
+          "label": "False alarm",
+          "icon": "Bell",
+          "text": "A good part gets held for manual inspection."
+        }
+      ]
+    },
+    {
+      "id": "counts",
+      "nav": "Results",
+      "title": "Ten errors in different places",
+      "columns": [
+        "Model",
+        "Found",
+        "Missed",
+        "False alarms",
+        "Passed correctly",
+        "Accuracy"
+      ],
+      "table": [
+        [
+          "A",
+          "10",
+          "10",
+          "0",
+          "80",
+          "90%"
+        ],
+        [
+          "B",
+          "18",
+          "2",
+          "8",
+          "72",
+          "90%"
+        ]
+      ],
+      "takeaway": "B catches eight extra defects and flags eight extra good parts.",
+      "note": "Ask for a vote before introducing the costs."
+    },
+    {
+      "id": "cost",
+      "nav": "Cost",
+      "title": "What does a miss cost?",
+      "input": "Assumption",
+      "output": "Total cost",
+      "notice": "Illustrative units",
+      "scenes": [
+        {
+          "label": "Costly misses",
+          "icon": "Gauge",
+          "text": "A miss costs 6 units. A false alarm costs 1.",
+          "title": "Rework is expensive",
+          "rows": [
+            [
+              "A",
+              "10 × 6 + 0 × 1 = 60"
+            ],
+            [
+              "B",
+              "2 × 6 + 8 × 1 = 20"
+            ],
+            [
+              "Gap",
+              "60 − 20 = 40"
+            ]
+          ],
+          "result": "B saves 40 units."
+        },
+        {
+          "label": "Costly reviews",
+          "icon": "Users",
+          "text": "A miss costs 1 unit. A false alarm costs 3.",
+          "title": "Review takes time",
+          "rows": [
+            [
+              "A",
+              "10 × 1 + 0 × 3 = 10"
+            ],
+            [
+              "B",
+              "2 × 1 + 8 × 3 = 26"
+            ],
+            [
+              "Gap",
+              "26 − 10 = 16"
+            ]
+          ],
+          "result": "A saves 16 units."
+        }
+      ]
+    },
+    {
+      "id": "readout",
+      "nav": "Takeaway",
+      "title": "Look beyond accuracy",
+      "lead": "What fraction of the 20 defective parts did each model catch?",
+      "unit": "%",
+      "metrics": [
+        {
+          "label": "Model A",
+          "value": 50,
+          "text": "10 caught, 10 missed."
+        },
+        {
+          "label": "Model B",
+          "value": 90,
+          "text": "18 caught, 2 missed."
+        }
+      ],
+      "takeaway": "When misses and false alarms cost the same, the models tie."
+    }
+  ],
+  "brandIcon": "Activity",
+  "hero": "cover.webp",
+  "heroFit": "object"
+}

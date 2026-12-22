@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills/html-showcase'
 FILES = (
-    'SKILL.md', 'agents/openai.yaml', 'references/authoring.md',
+    'SKILL.md', 'agents/openai.yaml', 'references/authoring.md', 'references/authoring.en.md',
     'assets/deck.js', 'assets/frame.html', 'assets/orbit.png',
     'assets/symbols.svg', 'assets/theme.css', 'scripts/build.py',
 )

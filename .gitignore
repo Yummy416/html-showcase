@@ -1,0 +1,11 @@
+.DS_Store
+.AppleDouble
+__MACOSX/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+/out/
+/dist/

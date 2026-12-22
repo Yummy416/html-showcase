@@ -1,0 +1,136 @@
+{
+  "lang": "en",
+  "brand": "Moon Lab",
+  "title": "Why does the\nMoon change?",
+  "kicker": "SCIENCE CLASS  /  LUNAR PHASES",
+  "summary": "A thin crescent, a half circle, a full disc. Where does the bright part go?",
+  "primary": "Look closer",
+  "jump": {
+    "label": "Try an activity",
+    "target": "activity",
+    "icon": "Compass"
+  },
+  "heroAlt": "A waxing Moon with a decorative orbit.",
+  "pages": [
+    {
+      "id": "phases",
+      "nav": "Phases",
+      "title": "From crescent to full Moon",
+      "lead": "Pick a phase, then zoom in. The drawings use a typical Northern Hemisphere orientation.",
+      "explore": [
+        {
+          "label": "Crescent",
+          "icon": "Moon",
+          "text": "Only a sliver of the side facing us is sunlit.",
+          "title": "A slender arc",
+          "image": "phase-0.webp",
+          "alt": "A thin bright crescent on the right."
+        },
+        {
+          "label": "First quarter",
+          "icon": "CircleDot",
+          "text": "A quarter of the phase cycle has passed. Half of the visible disc is bright.",
+          "title": "Half light, half dark",
+          "image": "phase-1.webp",
+          "alt": "The right half appears bright."
+        },
+        {
+          "label": "Full Moon",
+          "icon": "Sun",
+          "text": "Sunlight reaches nearly all of the side facing Earth.",
+          "title": "A bright disc",
+          "image": "phase-3.webp",
+          "alt": "Almost the whole visible disc is lit."
+        }
+      ],
+      "source": {
+        "label": "NASA · Moon Phases",
+        "url": "https://science.nasa.gov/moon/moon-phases/"
+      }
+    },
+    {
+      "id": "light",
+      "nav": "Why",
+      "title": "Our view of the lit side changes",
+      "flow": [
+        {
+          "label": "Light",
+          "icon": "Sun",
+          "text": "Moonlight is reflected sunlight. The Sun normally lights half the Moon.",
+          "title": "Sunlight reaches the Moon"
+        },
+        {
+          "label": "Orbit",
+          "icon": "Orbit",
+          "text": "As the Moon orbits Earth, the angle between the Sun and Moon in our sky changes.",
+          "title": "The Moon moves"
+        },
+        {
+          "label": "View",
+          "icon": "Eye",
+          "text": "We see different fractions of the lit half from Earth. Those changing views are the phases.",
+          "title": "Look from Earth"
+        }
+      ],
+      "source": {
+        "label": "NASA · Moon Phases",
+        "url": "https://science.nasa.gov/moon/moon-phases/"
+      }
+    },
+    {
+      "id": "activity",
+      "nav": "Activity",
+      "title": "Try a lamp and a ball",
+      "lead": "Use a lamp for the Sun and a ball for the Moon. You are the observer on Earth.",
+      "input": "Setup",
+      "output": "Steps",
+      "scenes": [
+        {
+          "label": "Side",
+          "icon": "Lamp",
+          "text": "Keep the lamp still and extend your arm.",
+          "title": "Hold the ball to one side",
+          "rows": [
+            [
+              "Place",
+              "Hold the ball 90° from the lamp."
+            ],
+            [
+              "Observe",
+              "Look for the boundary of light and shade."
+            ],
+            [
+              "Sketch",
+              "Sketch the lit portion."
+            ]
+          ],
+          "result": "About half the disc looks bright."
+        },
+        {
+          "label": "Back to lamp",
+          "icon": "Lightbulb",
+          "text": "Face the ball with the lamp behind you.",
+          "title": "Lift the ball slightly",
+          "rows": [
+            [
+              "Place",
+              "Keep the ball out of your shadow."
+            ],
+            [
+              "Observe",
+              "Look at the side facing you."
+            ],
+            [
+              "Sketch",
+              "Compare with your first sketch."
+            ]
+          ],
+          "result": "The disc looks almost full."
+        }
+      ]
+    }
+  ],
+  "brandIcon": "Moon",
+  "hero": "cover.webp",
+  "heroFit": "object"
+}

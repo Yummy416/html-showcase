@@ -1,0 +1,136 @@
+{
+  "lang": "zh",
+  "brand": "月球观察室",
+  "title": "月亮为什么\n会变形？",
+  "kicker": "科学课堂  /  月相",
+  "summary": "有时像小船，有时像圆盘。把同一颗月亮放在不同位置，看看亮面去了哪里。",
+  "primary": "一起观察",
+  "jump": {
+    "label": "动手实验",
+    "target": "activity",
+    "icon": "Compass"
+  },
+  "heroAlt": "夜空中一轮渐盈的月亮，带有装饰性轨道。",
+  "pages": [
+    {
+      "id": "phases",
+      "nav": "月相",
+      "title": "从月牙到满月",
+      "lead": "切换三个月相，点击月亮放大。示意图采用北半球常见视角。",
+      "explore": [
+        {
+          "label": "蛾眉月",
+          "icon": "Moon",
+          "text": "只有一小部分朝向我们的月面被阳光照亮。",
+          "title": "弯弯的月牙",
+          "image": "phase-0.webp",
+          "alt": "右侧一弯细细的亮边。"
+        },
+        {
+          "label": "上弦月",
+          "icon": "CircleDot",
+          "text": "月球走过本轮月相周期的四分之一。我们看见的圆面有一半亮着。",
+          "title": "一半亮，一半暗",
+          "image": "phase-1.webp",
+          "alt": "月面右半边亮。"
+        },
+        {
+          "label": "满月",
+          "icon": "Sun",
+          "text": "朝向地球的月面几乎全部被阳光照亮。",
+          "title": "一轮圆月",
+          "image": "phase-3.webp",
+          "alt": "月面几乎完全照亮。"
+        }
+      ],
+      "source": {
+        "label": "NASA · Moon Phases",
+        "url": "https://science.nasa.gov/moon/moon-phases/"
+      }
+    },
+    {
+      "id": "light",
+      "nav": "原理",
+      "title": "变化的是我们看见的亮面",
+      "flow": [
+        {
+          "label": "光源",
+          "icon": "Sun",
+          "text": "月光来自月球反射的阳光。通常，太阳照亮月球的一半。",
+          "title": "太阳照亮月球"
+        },
+        {
+          "label": "位置",
+          "icon": "Orbit",
+          "text": "月球绕地球运行，太阳、地球和月球的相对位置随之改变。",
+          "title": "月球在运动"
+        },
+        {
+          "label": "视角",
+          "icon": "Eye",
+          "text": "从地球看去，我们能看见的亮面时多时少，这就产生了月相。",
+          "title": "我们站在地球上"
+        }
+      ],
+      "source": {
+        "label": "NASA · Moon Phases",
+        "url": "https://science.nasa.gov/moon/moon-phases/"
+      }
+    },
+    {
+      "id": "activity",
+      "nav": "实验",
+      "title": "用一盏台灯和一颗球试试",
+      "lead": "灯当太阳，球当月亮，你的眼睛代表地球上的观察者。",
+      "input": "摆法",
+      "output": "观察步骤",
+      "scenes": [
+        {
+          "label": "侧面",
+          "icon": "Lamp",
+          "text": "灯的位置固定，手臂伸直。",
+          "title": "让球在身体一侧",
+          "rows": [
+            [
+              "位置",
+              "球与灯的方向成直角。"
+            ],
+            [
+              "观察",
+              "看球上的明暗分界。"
+            ],
+            [
+              "记录",
+              "画出看到的亮面。"
+            ]
+          ],
+          "result": "你会看到大约半个圆面亮着。"
+        },
+        {
+          "label": "背向灯",
+          "icon": "Lightbulb",
+          "text": "背朝灯，面向手里的球。",
+          "title": "把球举过头顶一点",
+          "rows": [
+            [
+              "位置",
+              "让球避开头部的影子。"
+            ],
+            [
+              "观察",
+              "看朝向自己的球面。"
+            ],
+            [
+              "记录",
+              "和刚才的图对照。"
+            ]
+          ],
+          "result": "你会看到一个接近满月的亮圆。"
+        }
+      ]
+    }
+  ],
+  "brandIcon": "Moon",
+  "hero": "cover.webp",
+  "heroFit": "object"
+}

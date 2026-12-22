@@ -7,6 +7,26 @@ const base = process.argv[2] || pathToFileURL(path.resolve(__dirname, '../docs/i
 const url = file => new URL(file, base).href;
 const cases = ['showcase','signal','side-b','moon'];
 const errors = [];
+const targets = require('../tools/targets.json');
+async function checkInstaller(p,lang) {
+  await p.click('#install');
+  assert.equal(await p.locator('#agent option').count(),Object.keys(targets).length+2);
+  for(const [id,[label,folder]] of Object.entries(targets)){
+    await p.selectOption('#agent',id);
+    assert.equal(await p.textContent('#agent option:checked'),label);
+    assert.equal(await p.textContent('#folder'),folder+'/html-showcase/');
+    assert(await p.isVisible('#place'));
+  }
+  await p.selectOption('#agent','manual');
+  assert(!(await p.isVisible('#place')));
+  assert.match(await p.textContent('#prompt'),/deck\.json/);
+  await p.selectOption('#agent','shared');
+  assert.equal(await p.textContent('#folder'),'.agents/skills/html-showcase/');
+  assert.match(await p.textContent('#prompt'),lang==='en'?/Moon phases/:/月相/);
+  assert(await p.locator('#get').evaluate(el=>el.scrollWidth<=el.clientWidth));
+  await p.keyboard.press('Escape');
+}
+
 async function pageFor(browser,width,height) {
   const touch = width<500;
   const page = await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,
@@ -30,6 +50,7 @@ async function gallery(browser) {
   await p.goto(base);
   for (const lang of ['zh','en']){
     if(lang==='en')await p.click('#language');
+    await checkInstaller(p,lang);
     for(const [i,id] of cases.entries()){
       await p.locator('.choice').nth(i).click();
       assert((await p.locator('#save').getAttribute('href')).endsWith(id+'-'+lang+'.html'));
@@ -59,6 +80,10 @@ async function gallery(browser) {
   await p.click('#trailer [data-close]');
   await p.waitForFunction(()=>document.querySelector('video').paused);
   await p.close();
+  const phone = await pageFor(browser,390,844);
+  await phone.goto(base+'?lang=zh');
+  await checkInstaller(phone,'zh');
+  await phone.close();
 }
 async function interactions(browser){
   const p=await pageFor(browser,1280,720);
@@ -111,7 +136,8 @@ async function layout(browser){
     await p.goto(base);
     for (const lang of ['zh','en']){
       if(lang==='en')await p.click('#language');
-      for(const [i,id] of cases.entries()){
+      await checkInstaller(p,lang);
+    for(const [i,id] of cases.entries()){
         await p.locator('.choice').nth(i).click();
         const ok=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
           [...document.querySelectorAll('.choice')].every(el=>el.scrollWidth<=el.clientWidth+1));

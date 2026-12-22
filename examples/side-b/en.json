@@ -1,0 +1,144 @@
+{
+  "lang": "en",
+  "brand": "Side B",
+  "title": "Just those\ntwo bars.",
+  "kicker": "PRODUCT CONCEPT  /  FICTIONAL APP",
+  "summary": "Side B is a loop player for musicians. Turn the hardest seconds of a song into a repeatable exercise.",
+  "primary": "See how it works",
+  "jump": {
+    "label": "Try a session",
+    "target": "practice",
+    "icon": "Compass"
+  },
+  "heroAlt": "A vinyl record with an amber centre label.",
+  "pages": [
+    {
+      "id": "loop",
+      "nav": "Loop",
+      "title": "Isolate a tricky solo",
+      "lead": "Follow an eight-second example from the first note to the final beat.",
+      "flow": [
+        {
+          "label": "Start",
+          "icon": "Play",
+          "text": "Mark A just before the first note at 01:12.",
+          "title": "01:12  ·  A"
+        },
+        {
+          "label": "End",
+          "icon": "CirclePause",
+          "text": "Mark B on the closing beat and return to the start.",
+          "title": "01:20  ·  B"
+        },
+        {
+          "label": "Slow",
+          "icon": "Timer",
+          "text": "Slow the passage down and listen to each shift.",
+          "title": "0.75×"
+        },
+        {
+          "label": "Save",
+          "icon": "Library",
+          "text": "Name the loop and pick it up at the next rehearsal.",
+          "title": "Second solo"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "nav": "Practice",
+      "title": "One loop, two routines",
+      "notice": "Silent walkthrough",
+      "input": "Player",
+      "output": "Routine",
+      "scenes": [
+        {
+          "label": "Guitar",
+          "icon": "Music",
+          "text": "Start slowly to smooth out the shift.",
+          "title": "The fast run comes in late",
+          "rows": [
+            [
+              "Prepare",
+              "Set speed to 0.75×"
+            ],
+            [
+              "Repeat",
+              "Play three loops"
+            ],
+            [
+              "Return",
+              "Return to full speed"
+            ]
+          ],
+          "result": "Play the run in context."
+        },
+        {
+          "label": "Drums",
+          "icon": "Radio",
+          "text": "Count along and find the downbeat of the chorus.",
+          "title": "The chorus feels rushed",
+          "rows": [
+            [
+              "Prepare",
+              "Start two beats earlier"
+            ],
+            [
+              "Repeat",
+              "Play just the kick"
+            ],
+            [
+              "Return",
+              "Add the full groove"
+            ]
+          ],
+          "result": "Exit the loop and keep playing."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "nav": "Band",
+      "title": "Bring a cue to rehearsal",
+      "lead": "Choose a musician to see their rehearsal notes.",
+      "people": [
+        {
+          "label": "Guitarist",
+          "icon": "Headphones",
+          "text": "Leave some space after the last note.",
+          "title": "Second solo",
+          "rows": [
+            [
+              "Cue",
+              "01:12 – 01:20"
+            ],
+            [
+              "Tempo",
+              "0.75× → 1×"
+            ]
+          ]
+        },
+        {
+          "label": "Drummer",
+          "icon": "Waves",
+          "text": "Count the guitarist in two beats before the chorus.",
+          "title": "Chorus entry",
+          "rows": [
+            [
+              "Cue",
+              "01:11 – 01:20"
+            ],
+            [
+              "Tempo",
+              "1×"
+            ]
+          ]
+        }
+      ],
+      "takeaway": "Which two bars would you save?"
+    }
+  ],
+  "brandIcon": "Headphones",
+  "hero": "cover.webp",
+  "heroFit": "object"
+}

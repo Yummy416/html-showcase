@@ -1,41 +1,40 @@
 ---
 name: html-showcase
-description: Create, revise or extend an offline, interactive, single-file HTML presentation for a live talk, product pitch, lesson or research demo. 制作、改写或扩充适合现场讲解的单文件交互式 HTML 宣传演示。用户说“把这个项目做成 HTML 宣传演示”“做一个可翻页的交互讲解网页”“用之前那种深蓝金色、左文右图的风格”“给演示增删几页”时使用。适合项目路演、研究讲解、产品展示、课堂、作品集、展览和活动介绍。按材料、听众和时长选择章节、页数、图像和交互。普通网站、数据后台和原生 PPTX 制作不在此技能范围。
+description: Create, revise or unpack an interactive, offline HTML slide deck in one file for a live presentation, research talk, product demo or lesson. Use for clickable steps, illustrated comparisons, scenario replays or a browsable outline. 制作或修改可翻页、可回放的单文件 HTML 演示，适用于现场讲解、路演、研究汇报和互动课堂。Excludes ordinary websites, dashboards and native PPTX files.
 ---
 
-# 深蓝金色交互演示
+# HTML Showcase
 
-用本技能目录下的视觉模板和构建器交付一份可离线打开的 HTML。所有资源相对本文件定位。无需访问任何旧项目。默认用用户的语言，素材、品牌、章节、文字和标题图均随主题变化。
+Build one self-contained HTML presentation from the user's material. Resolve all bundled files from the directory containing this `SKILL.md`. A host may provide its own skill loader. The builder needs only Python 3.9+ and the bundled assets. No account, model API, host-specific environment variable or network service is required by the builder.
 
-## 先安排听众会看到什么
+## Shape the story
 
-1. 阅读指定的材料、已有演示和最新纠正。提炼听众、讲解场合、时间、要回答的关键问题和结束时希望听众能做的事。材料足够就直接编排，只有会改变结论或交付范围的缺口才需要询问。
-2. 先写出一条主线，再把材料分成适合连续讲述的段落。给每个段落写一句“听完这一页能明白什么”。能合成一句的相邻小节合并，需要两次解释的内容拆开。重复案例适合切换，必讲结论放在首屏可见的位置。全场时间要给点击、演示、停顿留余量。
-3. 封面用短标题和一句能引起好奇的问题或直接收益。项目讲解的首个正文页优先讲要做什么、为谁解决什么问题。教学可以从现象切入，作品展可以先放作品，短介绍可以只有一屏。结尾落在听众需要的具体信息或行动上。按需加入研究背景、数据、分工、进度和致谢。尊重用户明确排除的内容。
-4. 根据材料选版式。解释一个观点用图文或一句大字，有因果或先后顺序用可点击流程，并列作品、方案或研究用图解切换，情景变化用逐步回放，人物和职责用选择式详情，同量纲数据用条形图，精确查询用表格。设计、教学和展览同样适用。页数、步骤数、方案数和人数都随材料变化。由 Codex 判断取舍和叙事，脚本负责排版、分段和同步导航。
-5. 先写具体内容再压缩。标题尽量直接传达观点，图解节点用动词和短语。介绍已有研究时，讲清问题、核心做法和可核实的结论，尽量配有可放大的示意图与原文链接。区分实测、设想和演示数据，缺少证据就省略或说明。不要虚构指标、引用、人物和进展。
+1. Use the user's language and latest corrections. Establish the audience, time budget, central question and final action from the material. Ask only about gaps that change the outcome. Preserve numbers, attribution and uncertainty. Label simulations.
+2. Plan one takeaway per screen. Open a pitch with a benefit, a lesson with a phenomenon or a portfolio with a work. Let the substance determine the number of slides. Budget time for clicks and pauses. Keep key findings visible.
+3. Use steps for a process, switchable diagrams for alternatives, replay for changing conditions, paired values for roles, bars for comparable quantities and a table for exact values. Use zoom for detail. Follow the user's exclusions.
+4. Keep the dark navy stage, ice-blue diagrams, amber highlights, generous margins and persistent navigation. Pick one subject-specific visual on the right of the opening slide. Use authorized artwork, an original illustration or the bundled glass artwork. Never carry unrelated identities or private project material into a deck.
 
-## 保留这套画面语言
+## Author and build
 
-- 保持宽银幕舞台，左右留白约 6%。顶部是小型金色线标、品牌短名、居中导航和全屏键，底部保留页码、进度、提纲与前后翻页。正文围绕一个主视觉排版，避免满屏小卡片。
-- 夜蓝底色 #030c1b 和 #09182b，浅白标题 #f6f9ff，冷灰正文，冰蓝 #76d4fc 表示图解或次级信息，琥珀金 #ffbd48 集中用于选中项、关键数字和主操作。正文用极淡点阵、柔和蓝光和细分隔线，留出远看时可辨识的层次。
-- **封面随项目重新选图。** 左侧为大标题和最多两枚有实际作用的按钮，右侧放与主题有直接联系的单一主物。优先采用合适的授权原图、产品照或透明主体。没有素材且可用图像生成工具时，按 [美术与编排参考](references/authoring.md) 定制主图。无合适图片时使用内置玻璃叠页背景或自绘主题插图。不要沿用上一个项目的专属物件、术语和标志。
-- 让图传递信息。正文优先选真实截图、简洁的示意图和同一笔触的线性图标，图注说清要看哪里。幅面不够时可点击放大、切换细节或拆页，保留正文可读字号。只使用有助于理解的动效。
-- 以模板为默认起点。遇到地图、时间轴、特定对比或自定义互动等特殊内容，可以在临时目录复制并扩展模板，沿用相同的视觉变量、键盘和移动端行为。不要为单个演示改写共享技能。
+Read [the field guide](references/authoring.en.md) or [中文编排指南](references/authoring.md) for the schema and layout limits. Write UTF-8 `deck.json` and local media in a working directory. Keep the installed skill read-only. For a custom visual or interaction, work from a disposable copy of the template and preserve keyboard and mobile behavior.
 
-## 制作、修改与验收
-
-先读 [美术与编排参考](references/authoring.md)，按字段规范在临时目录整理 UTF-8 的 deck.json 与局部素材。下文 SKILL 指本文件所在的绝对目录，WORK 指临时目录。使用 Python 3 标准库，成品无需服务器或解释器。
+The commands below use POSIX shell notation. Substitute real paths for `SKILL` (this folder) and `WORK` (the working folder). In a tool that runs processes directly, pass the resolved paths as separate arguments. Windows can use `py -3` in place of `python3`.
 
 ~~~sh
 python3 "$SKILL/scripts/build.py" --icons
 python3 "$SKILL/scripts/build.py" "$WORK/deck.json" -o "$WORK/show.html"
 ~~~
 
-- 修改本技能生成的演示时，用下列命令取回源内容，输出目录须尚不存在。保留已批准的材料、稳定链接和现有效果。若有额外定制代码，先检查差异，再移植或直接局部编辑。其他来源的 HTML 先读原文件，再决定局部修改或迁移。
+When revising an existing HTML Showcase presentation, recover the outline and supplied images into a **new** directory. Preserve approved content, stable slide IDs and custom edits. The unpacker does not recover modifications to the embedded template. Inspect other HTML formats separately.
+
 ~~~sh
 python3 "$SKILL/scripts/build.py" --unpack "$INPUT_HTML" -o "$WORK/revise"
 ~~~
-- 检查脚本打印的分页清单。严格指定页数时先计入封面，再改写、重排、分组或合并内容，重新验证实际页数。长条目不会自动改写。超出一屏时继续精简、拆页、移动到交互详情，避免仅缩小文字。
-- 实际用浏览器离线打开成品。查看桌面投影比例、窄屏和最长标题，逐页检查溢出、图片裁切、对比度、导航与切换后的最高状态。测试首页、末页、目录跳转、方向键、全屏、放大关闭、分步回放、手机菜单和触摸。检查控制台、失效链接和外部资源依赖。发现问题先修复再交付，无法实测的部分如实说明。
-- 提纲、内嵌数据和图片都会随文件分享。源数据只写可展示的事实，去除秘密、私有路径、内部批注和无关资料。默认交付一个最终 HTML，除非用户要求保留源文件。给出可点击的文件链接、页数和简短操作说明。
+
+If the host cannot run programs, provide the complete JSON outline, any required local filenames and the exact build command for the user's environment. Distinguish this handoff from a built presentation. If assets cannot be transferred, use built-in icons or diagrams and omit the custom cover.
+
+## Check and deliver
+
+- Read the builder's page list. Count the cover and any automatic continuations. For a fixed count, edit and rebuild until it matches. Shorten or split dense content before reducing type size.
+- With a browser, open the file offline. Check desktop and phone layouts, longest choices, the first and last pages, navigation, keyboard controls, fullscreen, zoom, replay, touch and the console. Fix defects and retest. State what could not be checked when browser tools are unavailable.
+- Review embedded notes, images and sources before sharing. Remove private paths, secrets and internal commentary. Deliver the HTML file, page count and short playback instructions. Include working files only when requested.

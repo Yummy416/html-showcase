@@ -1,0 +1,203 @@
+{
+  "lang": "en",
+  "brand": "HTML Showcase",
+  "title": "HTML Showcase",
+  "kicker": "OPEN SOURCE SKILL",
+  "summary": "This entire tour fits in one HTML file. Pick a path, explore a diagram and replay a scene.",
+  "primary": "Start the tour",
+  "jump": {
+    "label": "Try replay",
+    "target": "replay",
+    "icon": "Compass"
+  },
+  "heroAlt": "Four glass slides with one glowing amber layer.",
+  "pages": [
+    {
+      "id": "make",
+      "nav": "Make",
+      "title": "From outline to presentation",
+      "lead": "Choose a step to see how you and your assistant work together.",
+      "note": "Ask the audience for a topic.",
+      "flow": [
+        {
+          "label": "Brief",
+          "icon": "FileText",
+          "text": "Give your assistant a brief, a few notes or a lesson plan. Specify the audience and the time you have.",
+          "title": "Name your audience",
+          "detail": "Try a five-minute lesson on Moon phases."
+        },
+        {
+          "label": "Story",
+          "icon": "Layers",
+          "text": "The assistant turns questions and evidence into an outline. Related scenarios share a page.",
+          "title": "One question per slide"
+        },
+        {
+          "label": "Interaction",
+          "icon": "MousePointerClick",
+          "text": "Use steps to explain a process or switch conditions in an experiment. Skip ahead when the audience is ready.",
+          "title": "Choose where to pause"
+        },
+        {
+          "label": "Deliver",
+          "icon": "Package",
+          "text": "The builder embeds text, images and controls in one HTML file. Open it in a browser, even offline.",
+          "title": "Bring a single file"
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "nav": "Explore",
+      "title": "Let the audience choose",
+      "lead": "Switch topics, then select a diagram to reveal more detail.",
+      "explore": [
+        {
+          "label": "Research",
+          "icon": "Microscope",
+          "text": "Connect the sample, the prediction and its cost.",
+          "title": "Same score, same cost?",
+          "diagram": [
+            {
+              "label": "Sample",
+              "icon": "Database",
+              "text": "Keep the test set fixed."
+            },
+            {
+              "label": "Model",
+              "icon": "BrainCircuit",
+              "text": "Compare both models."
+            },
+            {
+              "label": "Errors",
+              "icon": "Target",
+              "text": "Separate misses from false alarms."
+            }
+          ]
+        },
+        {
+          "label": "Product",
+          "icon": "Headphones",
+          "text": "Follow one listener through a practice session.",
+          "title": "How do you practise two bars?",
+          "diagram": [
+            {
+              "label": "Select",
+              "icon": "Music",
+              "text": "Mark the tricky passage."
+            },
+            {
+              "label": "Loop",
+              "icon": "RotateCcw",
+              "text": "Repeat the same bars."
+            },
+            {
+              "label": "Perform",
+              "icon": "Users",
+              "text": "Rejoin the band."
+            }
+          ]
+        },
+        {
+          "label": "Classroom",
+          "icon": "GraduationCap",
+          "text": "Ask for a prediction before revealing the explanation.",
+          "title": "Why does the Moon change shape?",
+          "diagram": [
+            {
+              "label": "Light",
+              "icon": "Sun",
+              "text": "The Sun illuminates the Moon."
+            },
+            {
+              "label": "Moon",
+              "icon": "Moon",
+              "text": "The Moon orbits Earth."
+            },
+            {
+              "label": "Observer",
+              "icon": "Eye",
+              "text": "Our view of the lit face changes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "nav": "Replay",
+      "title": "Take a different route",
+      "lead": "Pick a setting and press Replay to reveal each step.",
+      "input": "Audience",
+      "output": "Sequence",
+      "scenes": [
+        {
+          "label": "Pitch",
+          "icon": "Timer",
+          "text": "A colleague wants to know what this tool does before the lift arrives.",
+          "title": "Thirty seconds",
+          "rows": [
+            [
+              "Hook",
+              "Show the single file."
+            ],
+            [
+              "Demo",
+              "Switch the scenario."
+            ],
+            [
+              "Close",
+              "Offer a copy."
+            ]
+          ],
+          "result": "They can explore it in their own browser."
+        },
+        {
+          "label": "Workshop",
+          "icon": "Users",
+          "text": "Everyone has brought an outline of their own.",
+          "title": "Ten minutes to try it",
+          "rows": [
+            [
+              "Pick",
+              "Choose a key question."
+            ],
+            [
+              "Build",
+              "Build an interactive example."
+            ],
+            [
+              "Test",
+              "Swap files with a neighbour."
+            ]
+          ],
+          "result": "Everyone leaves with a first draft."
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "nav": "Share",
+      "title": "Can you edit it later?",
+      "focus": "--unpack",
+      "caption": "Recover the outline and supplied images with the builder.",
+      "points": [
+        {
+          "label": "Present",
+          "icon": "Presentation",
+          "text": "Open the HTML. Use the arrow keys to navigate and N for the outline."
+        },
+        {
+          "label": "Revise",
+          "icon": "PenLine",
+          "text": "Unpack the file, edit the outline and rebuild."
+        },
+        {
+          "label": "Share",
+          "icon": "ShieldCheck",
+          "text": "Review the images and notes first. Readers receive them too."
+        }
+      ]
+    }
+  ]
+}

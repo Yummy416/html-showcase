@@ -1,0 +1,203 @@
+{
+  "lang": "zh",
+  "brand": "HTML Showcase",
+  "title": "HTML Showcase",
+  "kicker": "开源演示技能",
+  "summary": "把提纲变成可以翻页、探索和回放的演示。你现在看到的这一份，就由它生成。",
+  "primary": "开始体验",
+  "jump": {
+    "label": "试试回放",
+    "target": "replay",
+    "icon": "Compass"
+  },
+  "heroAlt": "四层透明玻璃演示页，其中一层亮起金色。",
+  "pages": [
+    {
+      "id": "make",
+      "nav": "制作",
+      "title": "一份提纲怎样变成演示？",
+      "lead": "点选任意一步，看看你和助手各自要做什么。",
+      "note": "请大家选一个想讲的题目。",
+      "flow": [
+        {
+          "label": "材料",
+          "icon": "FileText",
+          "text": "交给助手一份讲义、项目简介或几段笔记。补充听众和讲解时长。",
+          "title": "先说清楚讲给谁听",
+          "detail": "比如，给初中生讲五分钟月相。"
+        },
+        {
+          "label": "编排",
+          "icon": "Layers",
+          "text": "助手把问题、证据和结论写成提纲。一个关键问题占一页，需要对照的情景放在一起。",
+          "title": "一次回答一个问题"
+        },
+        {
+          "label": "互动",
+          "icon": "MousePointerClick",
+          "text": "流程适合逐步揭晓，实验适合切换条件。现场可以跳过已经讲明白的部分。",
+          "title": "决定哪里值得停下来"
+        },
+        {
+          "label": "交付",
+          "icon": "Package",
+          "text": "构建器把文字、图片和交互打包到一个 HTML 文件里。断开网络后也能从浏览器打开。",
+          "title": "带一个文件去现场"
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "nav": "图解",
+      "title": "同一页可以有几条讲法",
+      "lead": "切换主题，点击图解放大查看细节。",
+      "explore": [
+        {
+          "label": "研究汇报",
+          "icon": "Microscope",
+          "text": "把数据、判断和代价放到一条线上。",
+          "title": "同样的得分，代价相同吗？",
+          "diagram": [
+            {
+              "label": "样本",
+              "icon": "Database",
+              "text": "固定同一组测试数据。"
+            },
+            {
+              "label": "模型",
+              "icon": "BrainCircuit",
+              "text": "比较两个模型。"
+            },
+            {
+              "label": "误差",
+              "icon": "Target",
+              "text": "分别计算漏报和误报。"
+            }
+          ]
+        },
+        {
+          "label": "产品发布",
+          "icon": "Headphones",
+          "text": "用一个具体动作解释用户为什么需要这个功能。",
+          "title": "乐手怎样练好两小节？",
+          "diagram": [
+            {
+              "label": "选段",
+              "icon": "Music",
+              "text": "听到难点时标记开头。"
+            },
+            {
+              "label": "循环",
+              "icon": "RotateCcw",
+              "text": "反复练习这段。"
+            },
+            {
+              "label": "合奏",
+              "icon": "Users",
+              "text": "跟乐队从头合一遍。"
+            }
+          ]
+        },
+        {
+          "label": "课堂教学",
+          "icon": "GraduationCap",
+          "text": "让学生先猜一猜，再打开图解。",
+          "title": "为什么看见不同的月相？",
+          "diagram": [
+            {
+              "label": "光源",
+              "icon": "Sun",
+              "text": "太阳照亮月球。"
+            },
+            {
+              "label": "月球",
+              "icon": "Moon",
+              "text": "月球绕地球运行。"
+            },
+            {
+              "label": "观察者",
+              "icon": "Eye",
+              "text": "我们看到的亮面比例会变化。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "nav": "回放",
+      "title": "试着换一种讲法",
+      "lead": "选择一个场合，按回放键逐步展开。",
+      "input": "听众",
+      "output": "讲解顺序",
+      "scenes": [
+        {
+          "label": "电梯介绍",
+          "icon": "Timer",
+          "text": "电梯到站前，同行想知道这是什么工具。",
+          "title": "只有三十秒",
+          "rows": [
+            [
+              "开头",
+              "拿出一个 HTML 文件。"
+            ],
+            [
+              "演示",
+              "点一下，切换情景。"
+            ],
+            [
+              "收尾",
+              "把文件发给对方。"
+            ]
+          ],
+          "result": "对方能在自己的浏览器里接着看。"
+        },
+        {
+          "label": "现场工作坊",
+          "icon": "Users",
+          "text": "每位听众都带了一份自己的提纲。",
+          "title": "有十分钟动手",
+          "rows": [
+            [
+              "选题",
+              "圈出一个关键问题。"
+            ],
+            [
+              "制作",
+              "生成一页可切换的案例。"
+            ],
+            [
+              "检验",
+              "与邻座交换文件试讲。"
+            ]
+          ],
+          "result": "每位听众都带走自己的第一个作品。"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "nav": "带走",
+      "title": "下载之后，演示还能改吗？",
+      "focus": "--unpack",
+      "caption": "用随附的构建器取回提纲与自备图片。",
+      "points": [
+        {
+          "label": "继续讲",
+          "icon": "Presentation",
+          "text": "双击 HTML，按方向键翻页，按 N 打开提纲。"
+        },
+        {
+          "label": "接着改",
+          "icon": "PenLine",
+          "text": "用构建器解包文件，修改提纲后重新生成。"
+        },
+        {
+          "label": "再分享",
+          "icon": "ShieldCheck",
+          "text": "分享前检查图片和提纲。它们会一起交给读者。"
+        }
+      ]
+    }
+  ]
+}

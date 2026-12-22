@@ -1,8 +1,10 @@
 # HTML Showcase
 
-English · [简体中文](README.zh-CN.md)　|　[45-second trailer](docs/media/showcase.mp4) · [Skill ZIP](docs/media/html-showcase.zip) · [Examples](examples/)
+English · [简体中文](README.zh-CN.md)　|　[45-second trailer](docs/media/showcase.mp4) · [Install](INSTALL.md) · [Skill ZIP](docs/media/html-showcase.zip) · [Examples](examples/)
 
 **Turn an outline into one interactive HTML file.** Present a study, walk through a product or teach a class. Your audience can switch scenarios, replay a decision and zoom in on an illustration. The finished presentation works offline.
+
+HTML Showcase is a portable [Agent Skill](https://agentskills.io/specification) for Codex, Claude Code, Cursor, Gemini CLI and other assistants. The same files work with a local Python interpreter.
 
 [![HTML Showcase gallery with a stack of glass slides and four demos](media/gallery-en.webp)](docs/media/showcase.mp4)
 
@@ -25,15 +27,24 @@ Each file in [docs/decks](docs/decks/) stands on its own. To share a talk, send 
 
 *Excerpt from the bilingual trailer. The gallery and all four presentations are available in English and Simplified Chinese.*
 
-## Use it with Codex
+## Install for your agent
 
-Download the [skill ZIP](docs/media/html-showcase.zip), extract it and place the `html-showcase` folder in [your Codex skills directory](https://learn.chatgpt.com/docs/build-skills). The final path should be `~/.agents/skills/html-showcase/SKILL.md`. Keep a backup if a copy already exists. Alternatively, copy [skills/html-showcase](skills/html-showcase/) from this project. Choose one method.
+**No terminal needed for setup.** Open [the gallery](docs/index.html) from the downloaded project, choose **Get skill**, select your agent and copy the displayed folder path. Extract the [skill ZIP](docs/media/html-showcase.zip) and place the entire `html-showcase` folder at that path in your project.
 
-Start a new chat with this prompt. If the skill has not appeared, restart Codex.
+Prefer the command line? From this repository, choose one target and replace `../my-project` with the path to an existing project.
 
-> Use $html-showcase to turn my lab notes into a five-minute interactive talk for first-year students. Let them choose between two explanations, then reveal the evidence step by step. Keep the numbers exactly as given. Deliver one offline HTML file.
+~~~sh
+python3 tools/install.py --list
+python3 tools/install.py claude-code --project ../my-project
+~~~
 
-The skill's instructions and detailed authoring notes are in Chinese. It accepts English prompts. Set `lang` to `en` or `zh` in a JSON outline to choose the controls. Write the slide text in the audience's language.
+Use `codex`, `cursor`, `gemini-cli`, `opencode` or `workbuddy` in place of `claude-code` for those tools. The installer leaves existing copies intact. [Installation guide and verification results](INSTALL.md) · [All 80 targets](tools/targets.json)
+
+Open a new chat in the project and try this prompt.
+
+> Use HTML Showcase to turn my lab notes into a five-minute interactive talk for first-year students. Let them choose between two explanations, then reveal the evidence step by step. Keep the numbers exactly as given. Deliver one offline HTML file.
+
+Codex users can also invoke `$html-showcase` directly. If your assistant cannot execute scripts, have it prepare `deck.json` using the [field guide](skills/html-showcase/references/authoring.en.md) and build locally. Set `lang` to `en` or `zh` for the controls. The slide text stays in the language you write.
 
 ## Build and edit without an agent
 
@@ -68,7 +79,7 @@ Start small with a title and one content page. Save this as `deck.json` and subs
 }
 ~~~
 
-Use one layout per page. Choose `points`, `flow`, `explore`, `scenes`, `people`, `metrics` or `table`. Keep images next to the JSON or in a subfolder. Run `python3 skills/html-showcase/scripts/build.py --icons` to list bundled icons. The [field guide](skills/html-showcase/references/authoring.md) and [examples](examples/) cover the full format.
+Use one layout per page. Choose `points`, `flow`, `explore`, `scenes`, `people`, `metrics` or `table`. Keep images next to the JSON or in a subfolder. Run `python3 skills/html-showcase/scripts/build.py --icons` to list bundled icons. The [field guide](skills/html-showcase/references/authoring.en.md) and [examples](examples/) cover the full format.
 
 | Outline | Research |
 | --- | --- |
@@ -91,7 +102,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ~~~
 
-Open [the local gallery in English](http://127.0.0.1:8000/?lang=en). The first two commands regenerate the examples and the skill ZIP. Screenshots and the trailer are separate editorial assets. Optional browser checks require Node.js, Playwright and Chrome. Run `node tests/browser.cjs` for file mode or `node tests/browser.cjs http://127.0.0.1:8000/index.html` while serving the gallery.
+Open [the local gallery in English](http://127.0.0.1:8000/?lang=en). The first two commands regenerate the agent selector, examples and skill ZIP. Screenshots and the trailer are separate editorial assets. Optional browser checks require Node.js, Playwright and Chrome. Run `node tests/browser.cjs` for file mode or `node tests/browser.cjs http://127.0.0.1:8000/index.html` while serving the gallery.
 
 The static website is entirely inside [docs/](docs/). It can be served from a subdirectory, including GitHub Pages. There is no backend, analytics script or external font dependency.
 

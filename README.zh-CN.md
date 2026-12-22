@@ -1,8 +1,10 @@
 # HTML Showcase
 
-[English](README.md) · 简体中文　|　[45 秒宣传片](docs/media/showcase.mp4) · [技能安装包](docs/media/html-showcase.zip) · [案例源文件](examples/)
+[English](README.md) · 简体中文　|　[45 秒宣传片](docs/media/showcase.mp4) · [安装指南](INSTALL.md#中文安装指南) · [技能安装包](docs/media/html-showcase.zip) · [案例源文件](examples/)
 
 **把一份提纲做成一个能互动的 HTML 文件。** 你可以在研究汇报里切换实验条件，在产品发布时逐步回放操作，也可以让学生点开月相图看细节。把文件带到现场，断网也能讲。
+
+HTML Showcase 遵循 [Agent Skills 通用规范](https://agentskills.io/specification)。Codex、Claude Code、Cursor、Gemini CLI 等工具共用一份技能包，也能在本地直接用 Python 生成演示。
 
 [![HTML Showcase 体验页，深蓝色背景上悬浮四层玻璃演示页，下方可切换四个案例](media/gallery-zh.webp)](docs/media/showcase.mp4)
 
@@ -25,17 +27,26 @@
 
 *上图节选自双语宣传片。体验页和四份演示都有中英文版本。*
 
-## 在 Codex 里使用
+## 安装到你的智能体
 
-下载[技能安装包](docs/media/html-showcase.zip)并解压，把里面的 `html-showcase` 文件夹放进 [Codex 的个人技能目录](https://learn.chatgpt.com/docs/build-skills)。安装后应该能找到 `~/.agents/skills/html-showcase/SKILL.md`。如果已有同名技能，请先备份。也可以直接复制项目中的 [skills/html-showcase](skills/html-showcase/)，两种方式选一种即可。
+下载完整项目后打开[体验页](docs/index.html)，点「获取技能」，选择智能体并复制路径。解压[技能安装包](docs/media/html-showcase.zip)，把整个 `html-showcase` 文件夹放到所选项目的对应路径。
 
-新开一个对话，试试下面这句话。如果没有发现技能，可以重启 Codex。
+也可以在仓库根目录运行以下命令。把 `../my-project` 换成已有项目的路径。
 
-> 用 $html-showcase 把我的实验笔记做成一份五分钟的互动汇报，听众是大一学生。先让大家在两种解释中选一种，再逐步展示证据。保留原始数字，最后交付一个离线 HTML 文件。
+~~~sh
+python3 tools/install.py --list
+python3 tools/install.py claude-code --project ../my-project
+~~~
 
-技能说明和编排指南使用中文，也可以用英文提出要求。手写提纲时，`lang` 设为 `zh` 或 `en` 可切换按钮、菜单等界面语言。正文使用提纲里的原文。
+使用其他工具时，把 `claude-code` 换成 `codex`、`cursor`、`gemini-cli`、`opencode` 或 `workbuddy` 等名称。安装器会保留已有的同名技能。[安装指南与实测范围](INSTALL.md#中文安装指南) · [全部 80 个安装选项](tools/targets.json)
 
-## 不用 Codex，直接生成和修改
+在该项目里新开对话，试试下面这句话。
+
+> 用 HTML Showcase 把我的实验笔记做成一份五分钟的互动汇报，听众是大一学生。先让大家在两种解释中选一种，再逐步展示证据。保留原始数字，最后交付一个离线 HTML 文件。
+
+Codex 还可以直接用 `$html-showcase` 调用。无法执行脚本的助手可以先根据[中文编排指南](skills/html-showcase/references/authoring.md)给出 `deck.json`，再在本地生成演示。`lang` 设为 `zh` 或 `en` 可切换按钮、菜单等界面语言。正文沿用提纲的语言。
+
+## 不用智能体，直接生成和修改
 
 制作演示需要 Python 3.9 或更新版本，只用标准库。播放时用支持 JavaScript 的现代浏览器即可。在项目根目录运行以下命令。
 
@@ -91,7 +102,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ~~~
 
-打开[本机体验页](http://127.0.0.1:8000/)。前两条命令会重新生成演示和技能安装包，截图和视频需要单独更新。可选的浏览器测试需要 Node.js、Playwright 和 Chrome。直接打开文件时运行 `node tests/browser.cjs`，启动网页服务后运行 `node tests/browser.cjs http://127.0.0.1:8000/index.html`。
+打开[本机体验页](http://127.0.0.1:8000/)。前两条命令会重新生成智能体选择列表、演示和技能安装包，截图和视频需要单独更新。可选的浏览器测试需要 Node.js、Playwright 和 Chrome。直接打开文件时运行 `node tests/browser.cjs`，启动网页服务后运行 `node tests/browser.cjs http://127.0.0.1:8000/index.html`。
 
 整个网站都在 [docs/](docs/) 里，可以部署到 GitHub Pages 等静态网站服务。页面不需要后端服务，没有统计脚本，也不依赖外部字体。
 

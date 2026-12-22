@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>HTML Showcase · 单文件交互演示</title>
+  <meta name="description" content="Explore interactive single-file presentations made with HTML Showcase. 体验 HTML Showcase 制作的交互演示，下载后可离线打开。">
+  <link rel="icon" href="art/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="film" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5 16 12 10 15.5Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5q0 1 2 1h14q2 0 2-1v-5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M9 4H4v16h16v-5"/></symbol>
+ <symbol id="box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#showcase"><img src="art/mark.svg" width="33" height="33" alt="">HTML Showcase</a>
+    <nav>
+      <button id="watch"><svg><use href="#film"/></svg><span data-en="Watch trailer">宣传短片</span></button>
+      <button id="language"><svg><use href="#globe"/></svg><span>EN</span></button>
+      <button id="install" class="outline"><svg><use href="#box"/></svg><span data-en="Get the skill">获取技能</span></button>
+    </nav>
+  </header>
+  <main>
+   <section class="hero" aria-live="polite">
+     <div class="art" aria-hidden="true"><img id="art" src="art/showcase.webp" alt="" fetchpriority="high"></div>
+     <div class="copy">
+      <div id="category">OPEN SOURCE CODEX SKILL</div>
+      <h1><span id="line1">一份 HTML，</span><br><span id="line2">一场互动演示。</span></h1>
+      <p id="description">把提纲变成可以翻页、探索、回放的演示。只需一个文件，离线也能在浏览器里打开。</p>
+      <div class="actions">
+       <button class="primary" id="try"><svg><use href="#play"/></svg><span data-en="Start demo">开始体验</span></button>
+       <a class="outline" download href="decks/showcase-zh.html" id="save"><svg><use href="#download"/></svg><span data-en="Save HTML">下载演示</span></a>
+      </div>
+     </div>
+   </section>
+   <section class="gallery" aria-labelledby="galleryTitle">
+    <div class="heading">
+     <h2 id="galleryTitle" data-en="Explore the demos">切换案例</h2><i></i>
+     <span class="count"><b id="number">01</b> &nbsp;/&nbsp; 04</span>
+     <button id="prev"><svg><use href="#arrow"/></svg></button><button id="next"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div id="rail"></div>
+   </section>
+   <noscript>请启用 JavaScript，或直接下载演示。 Enable JavaScript or download the HTML above.</noscript>
+  </main>
+</div>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+ <div class="toolbar"><b id="viewerTitle"></b><a id="open" target="_blank" rel="noopener"><span data-en="Open in a new tab">在新标签页打开</span><svg><use href="#ext"/></svg></a>
+ <button data-close><svg><use href="#close"/></svg></button></div>
+ <iframe title="HTML Showcase" allowfullscreen></iframe>
+</dialog>
+<dialog id="trailer" aria-labelledby="movieTitle">
+ <div class="toolbar"><b id="movieTitle" data-en="HTML Showcase · Trailer">HTML Showcase · 宣传短片</b>
+ <a href="media/showcase.mp4" download><span data-en="Save MP4">下载 MP4</span><svg><use href="#download"/></svg></a>
+ <button data-close><svg><use href="#close"/></svg></button></div>
+ <video controls playsinline preload="none" src="media/showcase.mp4"></video>
+</dialog>
+<dialog id="get" aria-labelledby="getTitle">
+ <div class="toolbar"><b id="getTitle" data-en="Get HTML Showcase">获取 HTML Showcase</b><button data-close><svg><use href="#close"/></svg></button></div>
+ <div class="instructions">
+  <p data-en="To present, use Save HTML on the gallery page. To make your own decks, install the skill.">只想播放时，在首页下载演示即可。想用自己的材料制作演示，可以安装技能。</p>
+  <ol>
+   <li data-en="Download the ZIP and extract it. The builder uses Python 3.9 or later.">下载并解压技能包。构建演示需要 Python 3.9 或更新版本。</li>
+   <li><span data-en="Place the html-showcase folder in ">把解压出的 html-showcase 文件夹放进 </span><code>~/.agents/skills/</code><span data-en=". Keep a backup of any existing copy.">，已有同名目录时请先备份。</span></li>
+   <li data-en="Start a new Codex chat and try the prompt below.">新开一个 Codex 对话，试试下面这句话。</li>
+  </ol>
+  <blockquote data-en="Use $html-showcase to create a five-minute interactive lesson on Moon phases. Include a hands-on experiment.">用 $html-showcase 做一个五分钟的月相互动课堂，安排一个动手实验。</blockquote>
+  <a class="primary" href="media/html-showcase.zip" download><svg><use href="#download"/></svg><span data-en="Download skill ZIP">下载技能包 ZIP</span></a>
+ </div>
+</dialog>
+</body>
+</html>

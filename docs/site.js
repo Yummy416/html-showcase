@@ -2,10 +2,10 @@
 const $ = selector => document.querySelector(selector);
 const demos = [
   {
-    id: 'showcase', category: 'OPEN SOURCE CODEX SKILL',
+    id: 'showcase', category: 'Open Agent Skill',
     label: ['技能介绍','Skill tour'], name: ['HTML Showcase','HTML Showcase'],
     title: [['一份 HTML，','一场互动演示。'], ['One file.','A live presentation.']],
-    description: ['把提纲变成可以翻页、探索、回放的演示。只需一个文件，离线也能在浏览器里打开。','Turn an outline into a presentation you can click through, explore and replay. Open it offline in any modern browser.']
+    description: ['用你熟悉的智能体，把提纲做成可点击、可回放的演示。一个文件，离线也能打开。','Use your preferred agent to turn an outline into an interactive talk. Present it offline in any modern browser.']
   },{
     id: 'signal', category: 'AI RESEARCH   /   SIGNAL LAB',
     label: ['AI 研究','AI research'], name: ['模型怎么选','Signal Lab'],
@@ -76,6 +76,7 @@ function localize() {
     el.dataset.zh ??= el.textContent;
     el.textContent = translate(el.dataset.zh,el.dataset.en);
   });
+  localizePicker();
   $('#language span').textContent = translate('EN','中文');
   label($('#language'),translate('Switch to English','切换为中文'));
   label($('#next'),translate('下一个案例','Next demo'));
@@ -108,7 +109,7 @@ $('#watch').onclick = () => {
   $('video').play().catch(() => { /* Native controls remain available. */ });
 };
 $('#trailer').onclose = () => { $('video').pause(); $('video').currentTime = 0; };
-$('#install').onclick = () => $('#get').showModal();
+$('#install').onclick = () => { renderInstall(); $('#get').showModal(); };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{
   if(e.target!==d)return;
@@ -127,8 +128,54 @@ if (location.protocol === 'file:') {
     text.textContent = selector === '#save' ? '单独打开' : '打开 MP4';
     text.dataset.en = selector === '#save' ? 'Open file' : 'Open MP4';
   }
-  $('#get p').textContent='演示文件已在 decks 文件夹内，可以单独打开。想用自己的材料制作演示，可以安装技能。';
-  $('#get p').dataset.en='Open a file from the decks folder to present it. To make your own decks, install the skill.';
+}
+
+// Keep local file previews usable. This registry is bundled with the gallery.
+const agentSelect = $('#agent');
+const shared = ['通用 Agent Skills', 'Shared Agent Skills'];
+const manual = ['其他工具或纯对话助手', 'Other tools or chat-only assistants'];
+function renderInstall() {
+  const id = agentSelect.value;
+  const generic = id === 'manual';
+  $('#place').hidden = generic;
+  $('#folder').textContent = generic ? '' : (skillTargets[id]?.[1] ?? '.agents/skills') + '/html-showcase/';
+  $('#installGuide').textContent = generic
+    ? translate('解压技能包。让助手阅读 SKILL.md 和编排指南。只支持文字的助手可以先给出提纲。','Extract the ZIP. Share SKILL.md and the authoring guide with your assistant. A chat-only tool can draft the outline.')
+    : translate('解压后，将整个 html-showcase 文件夹放到项目中的以下位置。已有同名文件夹时请先备份。','Unzip and place the entire html-showcase folder at this project path. Back up an existing copy first.');
+  $('#promptLead').textContent = generic
+    ? translate('拿到 deck.json 后，在解压出的技能目录中运行 python3 scripts/build.py deck.json -o talk.html','Save deck.json in the extracted skill folder and run python3 scripts/build.py deck.json -o talk.html')
+    : translate('在该项目中新开对话，试试这句话。','Start a new chat in the project and try this prompt.');
+  $('#prompt').textContent = generic
+    ? translate('请按 HTML Showcase 字段规范，输出五分钟月相课堂的完整 deck.json。用内置图标，不引用外部图片。','Follow the HTML Showcase field guide. Return complete deck.json for a five-minute Moon lesson using built-in icons and no external images.')
+    : translate('用 HTML Showcase 做一份五分钟的月相互动课，加入动手实验，交付一个离线 HTML 文件。','Use HTML Showcase to create a five-minute lesson on Moon phases with a hands-on activity. Deliver a single offline HTML file.');
+  $('.copyStatus').textContent = '';
+}
+function localizePicker() {
+  const current = agentSelect.value || 'shared';
+  agentSelect.replaceChildren(new Option(shared[en], 'shared'));
+  for (const [id, [title]] of Object.entries(skillTargets)) {
+    agentSelect.add(new Option(title,id));
+  }
+  agentSelect.add(new Option(manual[en], 'manual'));
+  agentSelect.value = current;
+  renderInstall();
+}
+agentSelect.addEventListener('change',renderInstall);
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click',async () => {
+    const source = document.getElementById(button.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      $('.copyStatus').textContent = translate('已复制','Copied');
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      $('.copyStatus').textContent = translate('已选中文字，请手动复制。','Text selected. Use your copy shortcut.');
+    }
+  });
 }
 localize();
 show(active,false);

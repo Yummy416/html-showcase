@@ -71,9 +71,6 @@ video{width:100%;aspect-ratio:16/9;display:block;background:#020b19}
 #viewer{width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:var(--bg)}
 iframe{width:100%;height:calc(100% - 54px);border:0;display:block}
 .instructions{padding:22px 26px 26px;font-size:15px;color:#c9d7e9;line-height:1.75}
-.instructions ol{margin:16px auto;padding-left:1.35em}
-.instructions li{margin:.42em 0}
-.instructions li::marker,code{color:var(--gold)}
 .instructions blockquote{background:#102842;color:#dcf0ff;padding:1em;border-radius:8px;margin-bottom:1.3em}
 @media(min-width:1700px){.hero{max-height:900px}main{justify-content:space-around}}
 @media(max-width:1080px){
@@ -108,4 +105,33 @@ iframe{width:100%;height:calc(100% - 54px);border:0;display:block}
  .choice{padding-left:31%;padding-right:.2em;height:65px}.choice img{width:28%;left:1%}
  .choice b{font-size:.94em;white-space:normal;line-height:1.1}
  .actions{gap:.55em}.actions a,.actions button{padding:0 1em}
+}
+
+/* A single directory choice drives both the instructions and the copyable path. */
+#get{width:min(94vw,590px);background:linear-gradient(143deg,#0e233d,#061221 75%)}
+#get .toolbar{font-size:16px;padding-left:26px;height:62px}
+#get .toolbar b{display:flex;align-items:center;gap:12px}
+#get .toolbar b:before{content:"";width:25px;height:25px;background:url(art/mark.svg) center/contain no-repeat}
+.install-heading,#place,.getActions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.install-heading label{font-weight:600;color:#fff}.install-heading span{font-size:13px;color:var(--soft)}
+#agent{display:block;width:100%;font:inherit;font-size:17px;font-weight:600;background:#142c45;color:#f6fbff;
+ border-radius:10px;border:1px solid #83baf05e;padding:10px 14px;min-height:48px;margin:7px 0 16px;cursor:pointer}
+#agent:focus-visible{outline:2px solid #96deff;outline-offset:3px}
+#target-info p{font-size:14px;line-height:1.62;overflow-wrap:anywhere}
+#place{padding:10px 14px;border:1px solid var(--edge);border-radius:9px;background:#040d1a;margin-top:10px}
+#place[hidden]{display:none}
+#folder{color:#ffcf81;font:14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+#place button{color:#95dcff;font-size:14px;min-height:28px}
+#promptLead{margin:18px 0 10px}
+#prompt{font-size:15px;color:#f4f7fe;margin:0 0 1.45em;border-radius:0;border-left:2px solid #66c9f0;
+ background:linear-gradient(90deg,#6cbfff10,transparent);padding:.55em 1em;line-height:1.65}
+.getActions>*{flex:1}
+.getActions .outline,.getActions .primary{padding:0 .7em;min-height:46px;height:48px;border-radius:9px;font-size:15px}
+#requires,.copyStatus{display:block;font-size:13px;line-height:1.5;margin-top:15px;color:var(--soft)}
+.copyStatus{color:var(--gold);margin-top:6px}.copyStatus:empty{display:none}
+@media(max-width:420px){
+ #get .toolbar{padding:0 15px;font-size:14px}#get .toolbar b{gap:7px}
+ #get .toolbar b:before{width:20px;height:20px}
+ .getActions{gap:8px}.getActions .primary,.getActions .outline{font-size:13px;padding:0 .4em}
+ #place{padding:9px;gap:8px}#folder{font-size:12px}
 }

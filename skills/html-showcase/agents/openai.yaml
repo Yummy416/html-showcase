@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML Showcase"
+  short_description: "Interactive presentations in one HTML file · 单文件交互演示"
+  default_prompt: "使用 $html-showcase 把当前项目材料制作成一份适合现场讲解的交互式 HTML 演示，根据受众和内容自行安排页数、图文和交互。"
